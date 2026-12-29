@@ -13,12 +13,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { getCurrentUser, logout } from "@/lib/auth";
+import { getCurrentUser, logout, type User } from "@/lib/auth";
 import { books } from "@/lib/books-data"; // ✅ your full books array
 import type { Book } from "@/lib/books-data";
 
 export default function Header() {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState<User | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [filteredSuggestions, setFilteredSuggestions] = useState<Book[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);

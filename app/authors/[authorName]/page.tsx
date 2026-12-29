@@ -6,13 +6,13 @@ import AuthorImage from "@/components/AuthorImage";
 
 // Define the component props based on the dynamic route segment
 interface AuthorPageProps {
-  params: {
+  params: Promise<{
     authorName: string;
-  };
+  }>;
 }
 
-export default function AuthorPage({ params }: AuthorPageProps) {
-  const decodedAuthorName = decodeURIComponent(params.authorName);
+export default async function AuthorPage({ params }: AuthorPageProps) {
+  const decodedAuthorName = decodeURIComponent((await params).authorName);
 
   // Find the author in our dataset
   const author = authors.find((a) => a.name === decodedAuthorName);

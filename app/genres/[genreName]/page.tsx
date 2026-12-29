@@ -3,13 +3,13 @@ import BookCard from "@/components/book-card"; // Assuming your BookCard compone
 import { notFound } from "next/navigation";
 
 interface GenrePageProps {
-  params: {
+  params: Promise<{
     genreName: string;
-  };
+  }>;
 }
 
-export default function GenrePage({ params }: GenrePageProps) {
-  const decodedGenreName = decodeURIComponent(params.genreName);
+export default async function GenrePage({ params }: GenrePageProps) {
+  const decodedGenreName = decodeURIComponent((await params).genreName);
 
   // Find the genre data
   const genre = genres.find((g) => g.name === decodedGenreName);
